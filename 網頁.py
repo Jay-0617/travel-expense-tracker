@@ -2,6 +2,12 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
+import matplotlib.font_manager as fm
+font_path = "NotoSansTC-Regular.otf" # 確保這檔案也在 GitHub 上
+prop = fm.FontProperties(fname=font_path)
+# 在畫圖的地方加入 fontproperties
+plt.title("分類佔比圖", fontproperties=prop)
+
 # 頁面設定
 st.set_page_config(page_title="旅遊花費分析系統", layout="wide")
 plt.rcParams['font.sans-serif'] = ['Microsoft JhengHei', 'Arial Unicode MS'] # 中文支援
