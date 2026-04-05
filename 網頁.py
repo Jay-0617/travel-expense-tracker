@@ -2,11 +2,22 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-import matplotlib.font_manager as fm
-font_path = "NotoSansTC-Regular.otf" # 確保這檔案也在 GitHub 上
-prop = fm.FontProperties(fname=font_path)
-# 在畫圖的地方加入 fontproperties
-plt.title("分類佔比圖", fontproperties=prop)
+# --- 終極中文字體修復 ---
+font_path = 'NotoSansTC-Regular.ttf'
+
+if os.path.exists(font_path):
+    # 1. 強制加入字體到管理員
+    fe = fm.FontEntry(
+        fname=font_path,
+        name='CustomFont' # 我們自己幫它取一個簡單的名字
+    )
+    fm.fontManager.ttflist.insert(0, fe) # 把這個字體插到清單的第一個
+    
+    # 2. 全域設定使用這個 'CustomFont'
+    plt.rcParams['font.family'] = 'CustomFont'
+    plt.rcParams['axes.unicode_minus'] = False
+else:
+    st.error(f"找不到字體檔：{font_path}，請檢查 GitHub 上是否有此檔案。")
 
 # 頁面設定
 st.set_page_config(page_title="旅遊花費分析系統", layout="wide")
