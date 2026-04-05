@@ -1,6 +1,8 @@
 import streamlit as st
+import os  # <--- 就是少了這一行！請務必補上
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.font_manager as fm
 
 # --- 終極中文字體修復 ---
 font_path = 'NotoSansTC-Regular.ttf'
